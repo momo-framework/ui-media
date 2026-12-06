@@ -27,8 +27,8 @@ describe('the Nuxt module of the media package', () => {
     expect(kit.addComponent).toHaveBeenCalledWith({ name: 'MImageEditor', export: 'ImageEditor', filePath: '/pkg/dist/index.js' })
     expect(kit.addComponent).toHaveBeenCalledWith({ name: 'MImageField', export: 'ImageField', filePath: '/pkg/dist/index.js' })
     expect(nuxt.options.css).toEqual(['/pkg/dist/styles.css'])
-    expect(nuxt.options.alias['@anidzen/momo-media']).toBe('/pkg')
-    expect(nuxt.options.build.transpile).toEqual(['@anidzen/momo-media', '/pkg'])
+    expect(nuxt.options.alias['@momo-framework/media']).toBe('/pkg')
+    expect(nuxt.options.build.transpile).toEqual(['@momo-framework/media', '/pkg'])
   })
 
   it('follows the prefix and the unstyled kit of momo-nuxt', () => {
@@ -40,8 +40,8 @@ describe('the Nuxt module of the media package', () => {
 
   it('is a module of its own that needs momo-nuxt', () => {
     const definition = module as unknown as { meta: { name: string }, moduleDependencies: Record<string, unknown>, setup: (options: unknown, nuxt: unknown) => void }
-    expect(definition.meta.name).toBe('@anidzen/momo-media')
-    expect(Object.keys(definition.moduleDependencies)).toEqual(['@anidzen/momo-nuxt'])
+    expect(definition.meta.name).toBe('@momo-framework/media')
+    expect(Object.keys(definition.moduleDependencies)).toEqual(['@momo-framework/nuxt'])
     const nuxt = nuxtWith()
     definition.setup({}, nuxt)
     expect(nuxt.options.css[0]).toMatch(/styles\.css$/)

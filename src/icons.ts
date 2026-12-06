@@ -1,4 +1,4 @@
-import type { IconData } from '@anidzen/momo-ui'
+import type { IconData } from '@momo-framework/ui'
 
 const lucide = (body: string): IconData => ({ viewBox: '0 0 24 24', body })
 

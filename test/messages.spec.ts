@@ -1,4 +1,4 @@
-import { CONFIG, createConfig } from '@anidzen/momo-ui'
+import { CONFIG, createConfig } from '@momo-framework/ui'
 import { mount } from '@vue/test-utils'
 import { describe, expect, it } from 'vitest'
 import { ImageField } from '../src/index.ts'

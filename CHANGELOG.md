@@ -25,4 +25,4 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - `MImageEditor`: crop with a fixed or chosen shape or a circle, drag, wheel, pinch and keyboard, zoom slider, quarter turns, flips, reset; the result is a `File` (webp by default, transparency kept, longer side capped).
 - `MImageField`: preview with a remove icon in its corner, pick through the kit `MFileUpload`, edit; says itself why a file is refused.
 - Geometry functions and `renderCrop` for a custom editor; texts in Armenian, Russian and English.
-- Nuxt module `@anidzen/momo-media/nuxt` that follows the kit prefix and `unstyled`.
+- Nuxt module `@momo-framework/media/nuxt` that follows the kit prefix and `unstyled`.

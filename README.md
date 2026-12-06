@@ -1,26 +1,47 @@
-# @anidzen/momo-media
+<div align="center">
+  <img src="https://raw.githubusercontent.com/momo-framework/design-assets/main/png/mark/momo-mark-480.png" height="144px" alt="Momo">
+  <h1>
+    @momo-framework/media
+  </h1>
+</div>
 
-Files of Momo UI, the browser side of momo-media: an image editor (crop, zoom, rotate, flip) and an image field that picks a file, opens the editor and hands back the cut file. It lives apart from the kit: an app without image uploads does not load it.
+<div align="center">
+
+  <a href="https://github.com/momo-framework/ui-media/actions/workflows/ci.yml">
+    <img src="https://github.com/momo-framework/ui-media/actions/workflows/ci.yml/badge.svg" alt="CI/CD"/>
+  </a>
+  <img src="https://img.shields.io/badge/Vue-3.5-42B883?style=flat-square&logo=vuedotjs&logoColor=white" alt="Vue 3.5"/>
+  <img src="https://img.shields.io/badge/License-AGPL--3.0-lightgrey?style=flat-square" alt="License"/>
+
+</div>
+
+<div align="center">
+  <b>Files of Momo UI, the browser side of momo-media: an image editor (crop, zoom, rotate, flip) and an image field that picks a file, opens the editor and hands back the cut file.</b>
+</div>
+
+---
+
+It lives apart from the kit: an app without image uploads does not load it.
 
 ## Install
 
 ```bash
-pnpm add @anidzen/momo-media
+pnpm add @momo-framework/media
 ```
 
-The package needs `@anidzen/momo-ui` and Vue 3.5. In Nuxt add its module next to `@anidzen/momo-nuxt`:
+The package needs `@momo-framework/ui` and Vue 3.5. In Nuxt add its module next to `@momo-framework/nuxt`:
 
 ```ts
 export default defineNuxtConfig({
-  modules: ['@anidzen/momo-nuxt', '@anidzen/momo-media/nuxt'],
+  modules: ['@momo-framework/nuxt', '@momo-framework/media/nuxt'],
 })
 ```
 
 Without Nuxt:
 
 ```ts
-import MomoMedia from '@anidzen/momo-media'
-import '@anidzen/momo-media/styles.css'
+import MomoMedia from '@momo-framework/media'
+import '@momo-framework/media/styles.css'
 
 app.use(MomoMedia)
 ```
@@ -44,3 +65,10 @@ app.use(MomoMedia)
 - Texts follow the kit locale: Armenian, Russian, English.
 
 The server stores the file through momo-media like any other upload: the field only prepares it.
+
+---
+
+<div align="center">
+  <sub>© 2024 - 2026 Anidzen Labs. Innovation through simplicity.</sub><br/>
+  <sub>Built by <a href="https://anidzen.com">anidzen.com</a> and <a href="https://vahe-sargsyan.com/">w33bvGL</a></sub>
+</div>

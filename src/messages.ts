@@ -1,4 +1,4 @@
-import { useConfig } from '@anidzen/momo-ui'
+import { useConfig } from '@momo-framework/ui'
 
 const MESSAGES = {
   en: {

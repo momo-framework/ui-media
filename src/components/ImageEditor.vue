@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import { Button, Dialog, Icon, SegmentedControl, Slider, Stack, usePart } from '@anidzen/momo-ui'
-import type { PassThrough, SegmentOption } from '@anidzen/momo-ui'
+import { Button, Dialog, Icon, SegmentedControl, Slider, Stack, usePart } from '@momo-framework/ui'
+import type { PassThrough, SegmentOption } from '@momo-framework/ui'
 import { computed, onBeforeUnmount, onMounted, ref, shallowRef, watch } from 'vue'
 import { flip, frameIn, imageTransform, MAX_ZOOM, moveBy, startFraming, turnBy, turned, zoomTo } from '../crop.ts'
 import type { Framing, Size } from '../crop.ts'

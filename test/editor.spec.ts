@@ -1,6 +1,6 @@
 import { flushPromises, mount } from '@vue/test-utils'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import { Dialog, SegmentedControl, Slider } from '@anidzen/momo-ui'
+import { Dialog, SegmentedControl, Slider } from '@momo-framework/ui'
 import { ImageEditor } from '../src/index.ts'
 
 const pending: { src: string, done: (ok: boolean) => void }[] = []

@@ -18,8 +18,8 @@ export function mediaSetup(dist: string, nuxt: { options: { alias: Record<string
   const prefix = kit.prefix ?? 'M'
   const root = dirname(dist)
   const entry = join(dist, 'index.js')
-  nuxt.options.alias['@anidzen/momo-media'] ??= root
-  nuxt.options.build.transpile.push('@anidzen/momo-media', root)
+  nuxt.options.alias['@momo-framework/media'] ??= root
+  nuxt.options.build.transpile.push('@momo-framework/media', root)
   if (!kit.unstyled) {
     nuxt.options.css.push(join(dist, 'styles.css'))
   }
@@ -30,12 +30,12 @@ export function mediaSetup(dist: string, nuxt: { options: { alias: Record<string
 
 const module: NuxtModule<ModuleOptions> = defineNuxtModule<ModuleOptions>({
   meta: {
-    name: '@anidzen/momo-media',
+    name: '@momo-framework/media',
     configKey: 'momoMedia',
     compatibility: { nuxt: '>=4.1.0' },
   },
   moduleDependencies: {
-    '@anidzen/momo-nuxt': {},
+    '@momo-framework/nuxt': {},
   },
   setup(_options, nuxt) {
     mediaSetup(dirname(fileURLToPath(import.meta.url)), nuxt as never)

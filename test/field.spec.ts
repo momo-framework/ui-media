@@ -1,7 +1,7 @@
 import { mount } from '@vue/test-utils'
 import { toRaw } from 'vue'
 import { describe, expect, it } from 'vitest'
-import { Button, FileUpload } from '@anidzen/momo-ui'
+import { Button, FileUpload } from '@momo-framework/ui'
 import { ImageEditor, ImageField } from '../src/index.ts'
 
 const file = new File(['x'], 'logo.png', { type: 'image/png' })

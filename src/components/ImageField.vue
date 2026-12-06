@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import { Button, FileUpload, Icon, Stack, usePart } from '@anidzen/momo-ui'
-import type { PassThrough } from '@anidzen/momo-ui'
+import { Button, FileUpload, Icon, Stack, usePart } from '@momo-framework/ui'
+import type { PassThrough } from '@momo-framework/ui'
 import { ref, watch } from 'vue'
 import { formatBytes } from '../bytes.ts'
 import { ICONS } from '../icons.ts'

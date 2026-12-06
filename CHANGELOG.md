@@ -1,0 +1,28 @@
+# Changelog
+
+All notable changes to this project are documented in this file.
+
+The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
+
+## [Unreleased]
+
+## [0.1.2] - 2026-12-06
+
+### Changed
+
+- `MImageField`: the remove icon of a round preview is a round badge on the circle's lower edge, on the surface colour with a ring and a shadow, like an avatar badge; a square preview keeps the icon in its upper corner.
+
+## [0.1.1] - 2026-12-06
+
+### Fixed
+
+- `MImageField`: the remove icon of a round preview is no longer cut by the circle; the preview does not clip, the image takes the preview's corners.
+
+## [0.1.0] - 2026-12-06
+
+### Added
+
+- `MImageEditor`: crop with a fixed or chosen shape or a circle, drag, wheel, pinch and keyboard, zoom slider, quarter turns, flips, reset; the result is a `File` (webp by default, transparency kept, longer side capped).
+- `MImageField`: preview with a remove icon in its corner, pick through the kit `MFileUpload`, edit; says itself why a file is refused.
+- Geometry functions and `renderCrop` for a custom editor; texts in Armenian, Russian and English.
+- Nuxt module `@anidzen/momo-media/nuxt` that follows the kit prefix and `unstyled`.

@@ -1,6 +1,6 @@
 {
   "name": "@momo-framework/media",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Files of Momo UI: an image editor (crop, zoom, rotate, flip) and an image field, with a Nuxt module",
   "license": "AGPL-3.0-or-later",
   "author": "Vahe Sargsyan <w33bvGL>",

@@ -1,5 +1,5 @@
 <div align="center">
-  <img src="https://raw.githubusercontent.com/momo-framework/design-assets/main/png/mark/momo-mark-480.png" height="144px" alt="Momo">
+  <img src="https://raw.githubusercontent.com/momo-framework/design-assets/main/png/logo/momo-logo-256.png" height="144px" alt="Momo">
   <h1>
     @momo-framework/media
   </h1>
@@ -73,6 +73,16 @@ app.use(MomoMedia)
 ## Storybook
 
 Каждый компонент со всеми вариантами есть в [Storybook](https://momo-framework.github.io/ui-media/). [Storybook кита](https://momo-framework.github.io/ui/) тоже показывает его в боковой панели.
+
+## Скилл для ИИ-агентов
+
+Пакет поставляет скилл `momo-media` в `dist/skills/momo-media`. Установщик кита копирует его в `.claude/skills` вместе со скиллом кита:
+
+```bash
+pnpm exec momo-ui-skills
+```
+
+Заметки `ImageField` и `ImageEditor` лежат рядом с ними в `src/components`, сборка добавляет API из кода. Правила в [SKILLS-STYLE.md](https://gitlab.com/anidzen/design-assets/-/raw/main/SKILLS-STYLE.md).
 
 ## Разработка
 

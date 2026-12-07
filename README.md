@@ -19,6 +19,10 @@
   <b>Files of Momo UI, the browser side of momo-media: an image editor (crop, zoom, rotate, flip) and an image field that picks a file, opens the editor and hands back the cut file.</b>
 </div>
 
+<div align="center">
+  🇬🇧 English · <a href="README.ru.md">🇷🇺 Русский</a> · <a href="README.hy.md">🇦🇲 Հայերեն</a>
+</div>
+
 ---
 
 It lives apart from the kit: an app without image uploads does not load it.
@@ -65,6 +69,27 @@ app.use(MomoMedia)
 - Texts follow the kit locale: Armenian, Russian, English.
 
 The server stores the file through momo-media like any other upload: the field only prepares it.
+
+## Storybook
+
+Every component with its variants is in the [Storybook](https://momo-framework.github.io/ui-media/). The [Storybook of the kit](https://momo-framework.github.io/ui/) shows it in the sidebar too.
+
+## Development
+
+```bash
+pnpm install
+pnpm exec playwright install chromium
+pnpm lint
+pnpm typecheck
+pnpm test
+pnpm storybook
+```
+
+`pnpm test` runs the unit tests and every story in Chromium with an accessibility check, and fails below 100% coverage.
+
+## License
+
+AGPL-3.0-or-later
 
 ---
 

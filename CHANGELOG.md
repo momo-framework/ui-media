@@ -6,6 +6,21 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [0.1.4] - 2026-12-07
+
+### Added
+
+- Storybook with every component and its variants at https://momo-framework.github.io/ui-media/, also shown in the Storybook of the kit. `pnpm test` runs each story in Chromium with an accessibility check.
+`README.ru.md` and `README.hy.md`.
+
+### Changed
+
+- Works with `@momo-framework/ui` 0.18.
+
+### Fixed
+
+- A tall image stretched the preview of `ImageField` out of its 8rem square, and with `round` it turned into an oval.
+
 ## [0.1.3] - 2026-12-06
 
 ### Changed

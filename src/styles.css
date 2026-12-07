@@ -36,6 +36,7 @@
   .m-image-field [data-scope='image-field'][data-part='preview'] {
     position: relative;
     display: grid;
+    grid-template: minmax(0, 1fr) / minmax(0, 1fr);
     place-items: center;
     flex: none;
     inline-size: 8rem;

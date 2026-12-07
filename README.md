@@ -1,5 +1,5 @@
 <div align="center">
-  <img src="https://raw.githubusercontent.com/momo-framework/design-assets/main/png/mark/momo-mark-480.png" height="144px" alt="Momo">
+  <img src="https://raw.githubusercontent.com/momo-framework/design-assets/main/png/logo/momo-logo-256.png" height="144px" alt="Momo">
   <h1>
     @momo-framework/media
   </h1>
@@ -73,6 +73,16 @@ The server stores the file through momo-media like any other upload: the field o
 ## Storybook
 
 Every component with its variants is in the [Storybook](https://momo-framework.github.io/ui-media/). The [Storybook of the kit](https://momo-framework.github.io/ui/) shows it in the sidebar too.
+
+## Skill for AI agents
+
+The package ships the skill `momo-media` in `dist/skills/momo-media`. The installer of the kit copies it into `.claude/skills` with the skill of the kit:
+
+```bash
+pnpm exec momo-ui-skills
+```
+
+The notes of `ImageField` and `ImageEditor` sit next to them in `src/components`, the build adds the API from the code. The rules are in [SKILLS-STYLE.md](https://gitlab.com/anidzen/design-assets/-/raw/main/SKILLS-STYLE.md).
 
 ## Development
 

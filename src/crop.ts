@@ -21,7 +21,7 @@ export interface Framing {
 
 export const MAX_ZOOM = 5
 export const FRAME_MARGIN = 24
-export const LARGEST_CANVAS = 16_777_216
+const LARGEST_CANVAS = 16_777_216
 
 export function startFraming(): Framing {
   return { turn: 0, flipX: false, flipY: false, zoom: 1, centerX: 0.5, centerY: 0.5 }

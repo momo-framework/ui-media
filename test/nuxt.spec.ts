@@ -1,49 +1,18 @@
-import { beforeEach, describe, expect, it, vi } from 'vitest'
+import { describe, expect, it, vi } from 'vitest'
 import { components } from '../src/index.ts'
-import { mediaNames } from '../src/names.ts'
+import { catalog } from '../src/catalog.ts'
 
-const kit = vi.hoisted(() => ({
-  addComponent: vi.fn(),
-  defineNuxtModule: vi.fn((definition: unknown) => definition),
-}))
-vi.mock('@nuxt/kit', () => kit)
+vi.mock('@momo-framework/nuxt/extension', () => ({ defineExtension: (definition: unknown) => definition }))
 
-const { mediaSetup, default: module } = await import('../src/nuxt.ts')
+const { default: extension } = await import('../src/nuxt.ts')
 
-function nuxtWith(momoUI?: Record<string, unknown>) {
-  return { options: { alias: {} as Record<string, string>, css: [] as string[], build: { transpile: [] as (string | RegExp)[] }, ...(momoUI ? { momoUI } : {}) } }
-}
-
-describe('the Nuxt module of the media package', () => {
-  beforeEach(() => kit.addComponent.mockClear())
-
+describe('the Nuxt module of the images', () => {
   it('names every component of the package', () => {
-    expect([...mediaNames]).toEqual(Object.keys(components))
+    expect(catalog.map(entry => entry.name).sort()).toEqual(Object.keys(components).sort())
   })
 
-  it('registers the components with the prefix of the kit and its styles', () => {
-    const nuxt = nuxtWith()
-    mediaSetup('/pkg/dist', nuxt)
-    expect(kit.addComponent).toHaveBeenCalledWith({ name: 'MImageEditor', export: 'ImageEditor', filePath: '/pkg/dist/index.js' })
-    expect(kit.addComponent).toHaveBeenCalledWith({ name: 'MImageField', export: 'ImageField', filePath: '/pkg/dist/index.js' })
-    expect(nuxt.options.css).toEqual(['/pkg/dist/styles.css'])
-    expect(nuxt.options.alias['@momo-framework/media']).toBe('/pkg')
-    expect(nuxt.options.build.transpile).toEqual(['@momo-framework/media', '/pkg'])
-  })
-
-  it('follows the prefix and the unstyled kit of momo-nuxt', () => {
-    const nuxt = nuxtWith({ prefix: 'Ui', unstyled: true })
-    mediaSetup('/pkg/dist', nuxt)
-    expect(kit.addComponent).toHaveBeenCalledWith({ name: 'UiImageField', export: 'ImageField', filePath: '/pkg/dist/index.js' })
-    expect(nuxt.options.css).toEqual([])
-  })
-
-  it('is a module of its own that needs momo-nuxt', () => {
-    const definition = module as unknown as { meta: { name: string }, moduleDependencies: Record<string, unknown>, setup: (options: unknown, nuxt: unknown) => void }
-    expect(definition.meta.name).toBe('@momo-framework/media')
-    expect(Object.keys(definition.moduleDependencies)).toEqual(['@momo-framework/nuxt'])
-    const nuxt = nuxtWith()
-    definition.setup({}, nuxt)
-    expect(nuxt.options.css[0]).toMatch(/styles\.css$/)
+  it('gives its name, its key and its components to the base of the modules', () => {
+    expect(extension).toMatchObject({ name: '@momo-framework/media', configKey: 'momoMedia', components: catalog.map(entry => entry.name) })
+    expect((extension as unknown as { from: string }).from).toMatch(/\/src\/nuxt\.ts$/)
   })
 })

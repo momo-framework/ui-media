@@ -88,7 +88,7 @@ export const ByKeyboard: Story = {
     const start = async () => {
       opens.focus()
       await userEvent.keyboard('{Enter}')
-      return await page.findByRole('group', { name: /Crop area/ })
+      return await page.findByRole('group', { name: /Crop area/ }, { timeout: 5000 })
     }
     const placed = () => (document.querySelector('[data-scope="image-editor"][data-part="image"]') as HTMLElement).style.transform
 

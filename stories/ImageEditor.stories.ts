@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/vue3-vite'
+import { expect, userEvent, waitFor, within } from 'storybook/test'
 import { ImageEditor } from '../src/index.ts'
 import { landscape, logo, portrait, sampleFile } from './images.ts'
 import type { Sample } from './images.ts'
@@ -75,4 +76,44 @@ export const Open: Story = {
     },
     template: '<ImageEditor :file="file" round @done="file = null" @cancel="file = null" />',
   }),
+}
+
+export const ByKeyboard: Story = {
+  parameters: note('The whole cut without a pointer: plus zooms, the arrows move the frame, the buttons turn the image. Escape drops the work, Apply gives a file.'),
+  render: () => opener(landscape, ':aspect="16 / 9"'),
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement)
+    const page = within(document.body)
+    const opens = canvas.getByRole('button', { name: 'Open the editor' })
+    const start = async () => {
+      opens.focus()
+      await userEvent.keyboard('{Enter}')
+      return await page.findByRole('group', { name: /Crop area/ })
+    }
+    const placed = () => (document.querySelector('[data-scope="image-editor"][data-part="image"]') as HTMLElement).style.transform
+
+    const area = await start()
+    const whole = placed()
+    area.focus()
+    await userEvent.keyboard('+++')
+    const zoomed = placed()
+    await expect(zoomed).not.toBe(whole)
+    await userEvent.keyboard('{ArrowRight}{ArrowRight}')
+    await expect(placed()).not.toBe(zoomed)
+    const moved = placed()
+    page.getByRole('button', { name: 'Rotate right' }).focus()
+    await userEvent.keyboard('{Enter}')
+    await expect(placed()).not.toBe(moved)
+    await userEvent.keyboard('{Escape}')
+    await waitFor(() => expect(page.queryByRole('dialog')).toBeNull())
+    await expect(opens).toHaveFocus()
+    await expect(canvasElement.querySelector('.sb-code')).toBeEmptyDOMElement()
+
+    await start()
+    page.getByRole('button', { name: 'Apply' }).focus()
+    await userEvent.keyboard('{Enter}')
+    await expect(await canvas.findByText(/photo\.webp, image\/webp/)).toBeVisible()
+    await expect(await canvas.findByRole<HTMLImageElement>('img', { name: 'The cut image' })).toBeVisible()
+    await waitFor(() => expect(opens).toHaveFocus())
+  },
 }

@@ -2,6 +2,13 @@ import type { App, Plugin } from 'vue'
 import ImageEditor from './components/ImageEditor.vue'
 import ImageField from './components/ImageField.vue'
 
+declare module '@momo-framework/ui' {
+  interface PartNames {
+    'image-editor': 'root' | 'stage' | 'image' | 'frame' | 'tools' | 'moves' | 'error'
+    'image-field': 'root' | 'preview' | 'image' | 'empty' | 'remove' | 'controls' | 'error'
+  }
+}
+
 export const components = { ImageEditor, ImageField }
 
 export interface MomoMediaOptions {

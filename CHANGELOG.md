@@ -6,6 +6,22 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Added
+
+- Four buttons in `ImageEditor` move the frame without a drag or a keyboard.
+- `maxPixels` of `ImageEditor` and `ImageField`, 50 million by default: a larger image is refused with a message before it is drawn.
+- A test in Chromium compares the pixels of the corners after a turn, a mirror and a change of format.
+
+### Changed
+
+- The limit in "The file is larger than" is written in the language of the kit: `2,5 МБ`, `2.5 MB`.
+- A cut image has at most 16,777,216 pixels, the most Safari on a phone can draw.
+
+### Fixed
+
+- A cut that finishes after its file was replaced no longer sends `done` with the old image and no longer unlocks the dialog of the new one.
+- A cut that fails shows a message and keeps the frame and the zoom. It used to end in an unhandled error.
+
 ## [0.2.1] - 2026-12-08
 
 ### Changed

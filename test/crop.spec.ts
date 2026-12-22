@@ -65,6 +65,8 @@ describe('crop geometry', () => {
   it('caps the longer side of the result', () => {
     expect(outputSize({ width: 4000, height: 1000 }, 2000)).toEqual({ width: 2000, height: 500 })
     expect(outputSize({ width: 300, height: 100 }, 2000)).toEqual({ width: 300, height: 100 })
+    const capped = outputSize({ width: 20_000, height: 20_000 }, 50_000)
+    expect(capped).toEqual({ width: 4096, height: 4096 })
     expect(outputSize({ width: 0.2, height: 0.1 }, 2000)).toEqual({ width: 1, height: 1 })
   })
 

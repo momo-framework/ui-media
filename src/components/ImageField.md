@@ -2,7 +2,7 @@ An image in a form: the current picture, a drop zone, the editor and a remove bu
 
 - Use it for avatars, logos and covers. A document or any file that is not cropped is `MFileUpload` of the kit.
 - `src` is the stored picture, `null` shows the empty zone. `label` and `hint` describe the zone, `accept` is PNG, JPEG and WebP, `maxBytes` 10 MB.
-- `round`, `aspect` and `aspects` set the shape in the editor. `type` and `longest` go to the editor.
+- `round`, `aspect` and `aspects` set the shape in the editor. `type`, `longest` and `maxPixels` go to the editor.
 - `loading` while the upload runs, `removing` while the delete runs, `removable` `false` hides the remove button.
 
 ```vue

@@ -20,6 +20,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - Works with `@momo-framework/ui` 0.21 and 0.22.
 - The limit in "The file is larger than" is written in the language of the kit: `2,5 МБ`, `2.5 MB`.
 - A cut image has at most 16,777,216 pixels, the most Safari on a phone can draw.
+- The package no longer holds source maps, so the archive is 33 KB instead of 47 KB. The sources are in the repository under the tag of the release.
 
 ### Fixed
 

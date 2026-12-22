@@ -11,6 +11,7 @@ import { loadImage, renamed, renderCrop } from '../render.ts'
 const KEY_STEP = 10
 const KEY_ZOOM = 1.1
 const WHEEL_ZOOM = 0.0015
+const BUTTON_STEP = 0.1
 
 const props = withDefaults(defineProps<{
   file: File | null
@@ -20,10 +21,11 @@ const props = withDefaults(defineProps<{
   type?: string
   quality?: number
   longest?: number
+  maxPixels?: number
   title?: string
-  pt?: PassThrough<'root' | 'stage' | 'image' | 'frame' | 'tools'>
+  pt?: PassThrough<'root' | 'stage' | 'image' | 'frame' | 'tools' | 'moves' | 'error'>
   unstyled?: boolean
-}>(), { aspect: undefined, aspects: () => [0, 1, 4 / 3, 16 / 9], type: 'image/webp', quality: 0.92, longest: 2048, title: undefined })
+}>(), { aspect: undefined, aspects: () => [0, 1, 4 / 3, 16 / 9], type: 'image/webp', quality: 0.92, longest: 2048, maxPixels: 50_000_000, title: undefined })
 
 const emit = defineEmits<{ done: [file: File], cancel: [] }>()
 
@@ -34,7 +36,8 @@ const stage = ref<HTMLElement | null>(null)
 const room = ref<Size>({ width: 0, height: 0 })
 const image = shallowRef<HTMLImageElement | null>(null)
 const url = ref<string | null>(null)
-const broken = ref(false)
+const refusal = ref<string | null>(null)
+const failed = ref(false)
 const busy = ref(false)
 const framing = ref<Framing>(startFraming())
 const picked = ref(0)
@@ -84,7 +87,8 @@ function reset(): void {
 watch(() => props.file, async (file) => {
   release()
   image.value = null
-  broken.value = false
+  refusal.value = null
+  failed.value = false
   busy.value = false
   framing.value = startFraming()
   if (!file) {
@@ -94,13 +98,18 @@ watch(() => props.file, async (file) => {
   url.value = source
   try {
     const loaded = await loadImage(source)
-    if (url.value === source) {
-      image.value = loaded
+    if (url.value !== source) {
+      return
     }
+    if (loaded.naturalWidth * loaded.naturalHeight > props.maxPixels) {
+      refusal.value = t('tooLarge').replace('{size}', String(props.maxPixels / 1e6))
+      return
+    }
+    image.value = loaded
   }
   catch {
     if (url.value === source) {
-      broken.value = true
+      refusal.value = t('broken')
     }
   }
 }, { immediate: true })
@@ -184,6 +193,17 @@ function wheel(event: WheelEvent): void {
   }
 }
 
+const MOVES = [
+  { key: 'moveLeft', x: 1, y: 0 },
+  { key: 'moveUp', x: 0, y: 1 },
+  { key: 'moveDown', x: 0, y: -1 },
+  { key: 'moveRight', x: -1, y: 0 },
+] as const
+
+function step({ x, y }: { x: number, y: number }): void {
+  change(moveBy(framing.value, frame.value, natural.value, x * frame.value.width * BUTTON_STEP, y * frame.value.height * BUTTON_STEP))
+}
+
 const KEYS: Record<string, () => void> = {
   'ArrowLeft': () => change(moveBy(framing.value, frame.value, natural.value, KEY_STEP, 0)),
   'ArrowRight': () => change(moveBy(framing.value, frame.value, natural.value, -KEY_STEP, 0)),
@@ -218,14 +238,21 @@ function close(open: boolean): void {
 
 async function apply(): Promise<void> {
   const source = props.file as File
+  const current = url.value
   busy.value = true
+  failed.value = false
   try {
     const blob = await renderCrop(image.value as HTMLImageElement, framing.value, frame.value, { type: props.type, quality: props.quality, longest: props.longest })
-    const type = blob.type || props.type
-    emit('done', new File([blob], renamed(source.name, type), { type }))
+    if (url.value === current) {
+      const type = blob.type || props.type
+      emit('done', new File([blob], renamed(source.name, type), { type }))
+    }
+  }
+  catch {
+    failed.value = url.value === current
   }
   finally {
-    busy.value = false
+    busy.value = url.value === current ? false : busy.value
   }
 }
 </script>
@@ -262,10 +289,10 @@ async function apply(): Promise<void> {
           :style="placed"
         />
         <p
-          v-else-if="broken"
+          v-else-if="refusal"
           role="alert"
         >
-          {{ t('broken') }}
+          {{ refusal }}
         </p>
         <div
           v-if="ready"
@@ -365,6 +392,26 @@ async function apply(): Promise<void> {
           {{ t('reset') }}
         </Button>
       </Stack>
+      <Stack
+        direction="row"
+        gap="xs"
+        role="group"
+        :aria-label="t('move')"
+        v-bind="part('moves')"
+      >
+        <Button
+          v-for="move in MOVES"
+          :key="move.key"
+          variant="ghost"
+          tone="neutral"
+          square
+          :aria-label="t(move.key)"
+          :disabled="!ready"
+          @click="step(move)"
+        >
+          <Icon :name="ICONS[move.key]" />
+        </Button>
+      </Stack>
       <SegmentedControl
         v-if="fixed === undefined && aspects.length > 1"
         v-model="picked"
@@ -372,6 +419,13 @@ async function apply(): Promise<void> {
         :label="t('shape')"
         :disabled="!ready"
       />
+      <p
+        v-if="failed"
+        role="alert"
+        v-bind="part('error')"
+      >
+        {{ t('failed') }}
+      </p>
     </Stack>
     <template #footer>
       <Button

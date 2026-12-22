@@ -6,6 +6,28 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [0.3.0] - 2026-12-22
+
+### Added
+
+- Four buttons in `ImageEditor` move the frame without a drag or a keyboard.
+- `maxPixels` of `ImageEditor` and `ImageField`, 50 million by default: a larger image is refused with a message before it is drawn.
+- A test in Chromium compares the pixels of the corners after a turn, a mirror and a change of format.
+
+### Changed
+
+- The Nuxt module needs `@momo-framework/nuxt` 0.12 and shares its base with the other packages of the kit. `@nuxt/kit` is no longer installed with the package, so an app on plain Vue gets no Nuxt.
+- Works with `@momo-framework/ui` 0.21 and 0.22.
+- The limit in "The file is larger than" is written in the language of the kit: `2,5 МБ`, `2.5 MB`.
+- A cut image has at most 16,777,216 pixels, the most Safari on a phone can draw.
+- The package no longer holds source maps, so the archive is 33 KB instead of 47 KB. The sources are in the repository under the tag of the release.
+
+### Fixed
+
+- `styles: false` of the Nuxt module leaves out the CSS of the package, and `styles: true` keeps it with `unstyled: true` of the kit. The option used to do nothing.
+- A cut that finishes after its file was replaced no longer sends `done` with the old image and no longer unlocks the dialog of the new one.
+- A cut that fails shows a message and keeps the frame and the zoom. It used to end in an unhandled error.
+
 ## [0.2.1] - 2026-12-08
 
 ### Changed

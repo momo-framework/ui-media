@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Button, FileUpload, Icon, Stack, usePart } from '@momo-framework/ui'
+import { Button, FileUpload, Icon, Stack, useLocale, usePart } from '@momo-framework/ui'
 import type { PassThrough } from '@momo-framework/ui'
 import { ref, watch } from 'vue'
 import { formatBytes } from '../bytes.ts'
@@ -19,6 +19,7 @@ const props = withDefaults(defineProps<{
   round?: boolean
   type?: string
   longest?: number
+  maxPixels?: number
   title?: string
   loading?: boolean
   removing?: boolean
@@ -27,19 +28,20 @@ const props = withDefaults(defineProps<{
   disabled?: boolean
   pt?: PassThrough<'root' | 'preview' | 'image' | 'empty' | 'remove' | 'controls' | 'error'>
   unstyled?: boolean
-}>(), { src: null, alt: '', accept: 'image/png,image/jpeg,image/webp', maxBytes: 10_000_000, aspect: undefined, aspects: undefined, type: undefined, longest: undefined, title: undefined, removeLabel: undefined, removable: true })
+}>(), { src: null, alt: '', accept: 'image/png,image/jpeg,image/webp', maxBytes: 10_000_000, aspect: undefined, aspects: undefined, type: undefined, longest: undefined, maxPixels: undefined, title: undefined, removeLabel: undefined, removable: true })
 
 const emit = defineEmits<{ change: [file: File], remove: [], refuse: [file: File, reason: 'size' | 'type' | 'count'] }>()
 
 const part = usePart('image-field', props)
 const t = useMediaText()
+const { code: locale } = useLocale()
 
 const picked = ref<File[]>([])
 const editing = ref<File | null>(null)
 const refused = ref<string | null>(null)
 
 function refuse(file: File, reason: 'size' | 'type' | 'count'): void {
-  refused.value = reason === 'size' ? t('tooBig').replace('{size}', formatBytes(props.maxBytes)) : t('wrongType')
+  refused.value = reason === 'size' ? t('tooBig').replace('{size}', formatBytes(props.maxBytes, locale.value)) : t('wrongType')
   emit('refuse', file, reason)
 }
 
@@ -125,6 +127,7 @@ function done(file: File): void {
       :round="round"
       :type="type"
       :longest="longest"
+      :max-pixels="maxPixels"
       :title="title"
       @done="done"
       @cancel="editing = null"

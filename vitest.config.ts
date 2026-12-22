@@ -28,6 +28,20 @@ export default defineConfig({
       },
       {
         extends: true,
+        test: {
+          name: 'browser',
+          include: ['test/browser/**/*.browser.ts'],
+          browser: {
+            enabled: true,
+            headless: true,
+            screenshotFailures: false,
+            provider: playwright(),
+            instances: [{ browser: 'chromium' }],
+          },
+        },
+      },
+      {
+        extends: true,
         plugins: [storybookTest({ configDir: storybook, storybookScript: 'pnpm storybook --no-open' })],
         test: {
           name: 'storybook',

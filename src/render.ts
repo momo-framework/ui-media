@@ -7,7 +7,7 @@ export interface RenderOptions {
   longest: number
 }
 
-export const KEEPS_ALPHA = new Set(['image/png', 'image/webp', 'image/avif'])
+const KEEPS_ALPHA = new Set(['image/png', 'image/webp', 'image/avif'])
 
 export function loadImage(src: string): Promise<HTMLImageElement> {
   return new Promise((resolve, reject) => {

@@ -196,6 +196,78 @@ describe('ImageEditor', () => {
     expect(wrapper.emitted('cancel')).toHaveLength(2)
   })
 
+  it('drops a cut whose file was replaced and leaves the new one alone', async () => {
+    const wrapper = await open({ aspect: 1 })
+    const apply = () => [...document.querySelectorAll('button')].find(element => element.textContent?.trim() === 'Apply')!
+    const finish: ((blob: Blob | null) => void)[] = []
+    toBlob = done => finish.push(done)
+    apply().click()
+    await flushPromises()
+    await wrapper.setProps({ file: file('second.png') })
+    pending.at(-1)!.done(true)
+    await flushPromises()
+    apply().click()
+    await flushPromises()
+    finish[0]!(new Blob(['old'], { type: 'image/webp' }))
+    await flushPromises()
+    expect(wrapper.emitted('done')).toBeUndefined()
+    expect(wrapper.findComponent(Dialog).props('closable')).toBe(false)
+    finish[1]!(new Blob(['new'], { type: 'image/webp' }))
+    await flushPromises()
+    expect((wrapper.emitted('done')![0] as [File])[0].name).toBe('second.webp')
+  })
+
+  it('says that a cut failed, keeps the frame and cuts again', async () => {
+    const wrapper = await open({ aspect: 1 })
+    const apply = () => [...document.querySelectorAll('button')].find(element => element.textContent?.trim() === 'Apply')!
+    button('Zoom in').click()
+    await flushPromises()
+    const placed = picture()!.style.transform
+    toBlob = done => done(null)
+    apply().click()
+    await flushPromises()
+    expect(document.querySelector('[role="alert"]')!.textContent).toContain('was not saved')
+    expect(picture()!.style.transform).toBe(placed)
+    toBlob = done => done(new Blob(['x'], { type: 'image/webp' }))
+    apply().click()
+    await flushPromises()
+    expect(document.querySelector('[role="alert"]')).toBeNull()
+    expect(wrapper.emitted('done')).toHaveLength(1)
+  })
+
+  it('refuses an image with too many pixels and takes the next one', async () => {
+    const wrapper = await open({ maxPixels: 79_999 })
+    expect(document.querySelector('[role="alert"]')!.textContent).toContain('more than 0.079999 megapixels')
+    expect(picture()).toBeNull()
+    await wrapper.setProps({ file: file('second.png'), maxPixels: 80_000 })
+    pending.at(-1)!.done(true)
+    await flushPromises()
+    expect(picture()).not.toBeNull()
+  })
+
+  it('moves the frame with buttons and never past the image', async () => {
+    await open({ aspect: 1 })
+    button('Move right').click()
+    await flushPromises()
+    expect(Number.parseFloat(picture()!.style.transform.slice('translate('.length))).toBeCloseTo(4)
+    button('Move left').click()
+    button('Move up').click()
+    button('Move down').click()
+    await flushPromises()
+    expect(Number.parseFloat(picture()!.style.transform.slice('translate('.length))).toBeCloseTo(24)
+    button('Zoom in').click()
+    button('Rotate right').click()
+    for (let press = 0; press < 40; press++) {
+      button('Move left').click()
+      button('Move up').click()
+    }
+    await flushPromises()
+    const [x, y] = picture()!.style.transform.match(/-?[\d.]+px/g)!.map(Number.parseFloat) as [number, number]
+    const scale = Number(/scale\((-?[\d.]+)/.exec(picture()!.style.transform)![1])
+    expect(x + 200 - 100 * scale).toBeCloseTo(224 - 100, 3)
+    expect(y + 100 - 200 * scale).toBeCloseTo(124 - 100, 3)
+  })
+
   it('says when the image cannot be opened and ignores a late answer', async () => {
     const wrapper = mount(ImageEditor, { props: { file: file() }, attachTo: document.body })
     await flushPromises()

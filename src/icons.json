@@ -1,0 +1,19 @@
+{
+  "set": "@iconify-json/lucide",
+  "export": "ICONS",
+  "icons": {
+    "turnLeft": "rotate-ccw",
+    "turnRight": "rotate-cw",
+    "flipX": "flip-horizontal-2",
+    "flipY": "flip-vertical-2",
+    "zoomIn": "zoom-in",
+    "zoomOut": "zoom-out",
+    "image": "image",
+    "reset": "undo-2",
+    "remove": "trash",
+    "moveLeft": "arrow-left",
+    "moveRight": "arrow-right",
+    "moveUp": "arrow-up",
+    "moveDown": "arrow-down"
+  }
+}

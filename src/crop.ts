@@ -21,6 +21,7 @@ export interface Framing {
 
 export const MAX_ZOOM = 5
 export const FRAME_MARGIN = 24
+const LARGEST_CANVAS = 16_777_216
 
 export function startFraming(): Framing {
   return { turn: 0, flipX: false, flipY: false, zoom: 1, centerX: 0.5, centerY: 0.5 }
@@ -66,7 +67,7 @@ export function areaOf(framing: Framing, frame: Size, image: Size): Area {
 }
 
 export function outputSize(area: Size, longest: number): Size {
-  const ratio = Math.min(1, longest / Math.max(area.width, area.height))
+  const ratio = Math.min(1, longest / Math.max(area.width, area.height), Math.sqrt(LARGEST_CANVAS / (area.width * area.height)))
   return { width: Math.max(1, Math.round(area.width * ratio)), height: Math.max(1, Math.round(area.height * ratio)) }
 }
 

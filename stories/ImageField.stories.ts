@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/vue3-vite'
+import { expect, userEvent, waitFor, within } from 'storybook/test'
 import { ImageField } from '../src/index.ts'
-import { landscape, logo, portrait, sampleUrl } from './images.ts'
+import { landscape, logo, portrait, sampleFile, sampleUrl } from './images.ts'
 import { docs, kit, note } from './kit.ts'
 
 const meta: Meta<typeof ImageField> = {
@@ -105,4 +106,33 @@ export const Unstyled: Story = {
 export const TallImage: Story = {
   args: { src: sampleUrl(portrait), alt: 'Anna Hakobyan', label: 'Photo' },
   parameters: note('A tall image fits the square preview without stretching it.'),
+}
+
+export const Refused: Story = {
+  args: { maxBytes: 200_000, accept: 'image/jpeg', label: 'Photo', hint: 'JPEG up to 200 KB' },
+  parameters: note('A file of 300 KB against a limit of 200 KB: the reason stands under the zone, the editor stays closed and `change` is not sent.'),
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement)
+    const input = canvasElement.querySelector('input[type="file"]') as HTMLInputElement
+    await userEvent.upload(input, new File([new Uint8Array(300_000)], 'big.jpg', { type: 'image/jpeg' }))
+    await expect(await canvas.findByRole('alert')).toHaveTextContent('The file is larger than')
+    await expect(canvas.getByText('refuse: big.jpg, size')).toBeVisible()
+    await expect(document.querySelector('[data-scope="dialog"][data-part="root"]')).toBeNull()
+  },
+}
+
+export const Cancelled: Story = {
+  args: { label: 'Photo' },
+  parameters: note('Escape in the editor drops the picked file: the field stays as it was and sends no `change`.'),
+  play: async ({ canvasElement }) => {
+    const input = canvasElement.querySelector('input[type="file"]') as HTMLInputElement
+    input.focus()
+    await userEvent.upload(input, await sampleFile(landscape))
+    const page = within(document.body)
+    await waitFor(() => expect(page.getByRole('button', { name: 'Apply' })).toBeEnabled())
+    await userEvent.keyboard('{Escape}')
+    await waitFor(() => expect(page.queryByRole('dialog')).toBeNull())
+    await expect(input).toHaveFocus()
+    await expect(canvasElement.querySelector('.sb-code')).toBeEmptyDOMElement()
+  },
 }

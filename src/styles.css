@@ -33,6 +33,8 @@
   .m-image-editor [data-scope='image-editor'][data-part='frame'][data-round] { border-radius: 50%; }
   .m-image-editor [data-scope='image-editor'][data-part='tools'] > :not(button) { flex: 1 1 8rem; min-inline-size: 8rem; }
 
+  .m-image-editor [data-scope='image-editor'][data-part='error'] { margin: 0; color: var(--m-negative-text); font-size: var(--m-font-size-sm); }
+
   .m-image-field [data-scope='image-field'][data-part='preview'] {
     position: relative;
     display: grid;

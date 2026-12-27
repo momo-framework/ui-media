@@ -6,6 +6,12 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [0.3.1] - 2026-12-27
+
+### Fixed
+
+- `ImageField` keeps the preview and the zone in one row on a phone. The zone went under the preview and took half of the screen.
+
 ## [0.3.0] - 2026-12-22
 
 ### Added

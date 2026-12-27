@@ -71,4 +71,9 @@
   .m-image-field [data-scope='image-field'][data-part='preview'][data-round] [data-part='remove']:hover { background: var(--m-surface-hover); }
   .m-image-field [data-scope='image-field'][data-part='controls'] { display: grid; gap: var(--m-space-xs); flex: 1 1 16rem; min-inline-size: 0; }
   .m-image-field [data-scope='image-field'][data-part='error'] { margin: 0; color: var(--m-negative-text); font-size: var(--m-font-size-sm); }
+  @media (max-width: 40rem) {
+    .m-image-field { flex-wrap: nowrap; }
+    .m-image-field [data-scope='image-field'][data-part='preview'] { inline-size: 6rem; block-size: 6rem; }
+    .m-image-field [data-scope='image-field'][data-part='controls'] { flex-basis: 0; }
+  }
 }
